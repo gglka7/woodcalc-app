@@ -38,7 +38,7 @@ export const DEFAULT_PROFILES = [
     profile_uuid: "builtin-kiln-30-std",
     vendor: "Цеховая",
     model_code: "СК-30",
-    name: "Стандартная камера 30 м³ (пар)",
+    name: "Пример: стандартная камера 30 м³ (пар)",
     chamber_volume_m3: 30,
     max_temp_k: cToK(90),
     air_velocity_m_s: 2.0,
@@ -49,13 +49,13 @@ export const DEFAULT_PROFILES = [
     humidification: "steam",
     enclosure_u_w_m2_k: 0.75,
     calibration_k: 1.0,
-    notes: "Базовый профиль для типовой конвективной камеры",
+    notes: "Пример профиля (k=1,00) — перед пилотом создайте профиль реальной камеры",
   },
   {
     profile_uuid: "builtin-kiln-50-vfd",
     vendor: "Евро-класс",
     model_code: "K-50 VFD",
-    name: "Камера 50 м³ с ПЧ (форсунки)",
+    name: "Пример: камера 50 м³ с ПЧ (форсунки)",
     chamber_volume_m3: 50,
     max_temp_k: cToK(85),
     air_velocity_m_s: 2.5,
@@ -66,7 +66,7 @@ export const DEFAULT_PROFILES = [
     humidification: "spray",
     enclosure_u_w_m2_k: 0.60,
     calibration_k: 1.0,
-    notes: "С частотным преобразователем вентиляторов",
+    notes: "Пример профиля с ПЧ (k=1,00) — перед пилотом создайте профиль реальной камеры",
   },
 ];
 

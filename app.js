@@ -225,33 +225,39 @@ function refreshCycleScheduleOptions() {
 
 function renderDryingSvg(plannedCurve, measurements = []) {
   if (!plannedCurve || !plannedCurve.length) return "";
-  const W = 680, H = 220, pL = 44, pR = 18, pT = 18, pB = 30;
-  let maxT = plannedCurve[plannedCurve.length - 1].t_h || 10;
-  let maxW = plannedCurve[0].mc_pct || 50;
-  for (let i = 0; i < measurements.length; i += 1) {
-    if (measurements[i].elapsed_h > maxT) maxT = measurements[i].elapsed_h;
-    if ((measurements[i].max_mc_pct || measurements[i].measured_mc_pct) > maxW) {
-      maxW = measurements[i].max_mc_pct || measurements[i].measured_mc_pct;
-    }
+  const W = 680, H = 220, pL = 44, pR = 24, pT = 18, pB = 30;
+  let rawMaxT = plannedCurve[plannedCurve.length - 1].t_h || 10;
+  let rawMaxW = 0;
+  for (let i = 0; i < plannedCurve.length; i += 1) {
+    if (plannedCurve[i].t_h > rawMaxT) rawMaxT = plannedCurve[i].t_h;
+    if (plannedCurve[i].mc_pct > rawMaxW) rawMaxW = plannedCurve[i].mc_pct;
   }
-  maxT = Math.max(maxT * 1.05, 10);
-  maxW = Math.ceil((maxW + 5) / 10) * 10;
+  for (let i = 0; i < measurements.length; i += 1) {
+    if (measurements[i].elapsed_h > rawMaxT) rawMaxT = measurements[i].elapsed_h;
+    const mw = measurements[i].max_mc_pct || measurements[i].measured_mc_pct || 0;
+    if (mw > rawMaxW) rawMaxW = mw;
+  }
+  if (rawMaxW <= 0) rawMaxW = 50;
+
+  const stepW = rawMaxW <= 30 ? 5 : rawMaxW <= 70 ? 10 : rawMaxW <= 140 ? 20 : 25;
+  const maxW = Math.max(stepW * 2, Math.ceil((rawMaxW + 2) / stepW) * stepW);
+
+  const stepT = rawMaxT <= 24 ? 6 : rawMaxT <= 60 ? 12 : rawMaxT <= 192 ? 24 : rawMaxT <= 384 ? 48 : rawMaxT <= 720 ? 72 : 120;
+  const maxT = Math.max(stepT, Math.ceil(rawMaxT / stepT) * stepT);
 
   const sx = (t) => pL + (t / maxT) * (W - pL - pR);
   const sy = (w) => pT + (1 - w / maxW) * (H - pT - pB);
 
   let grid = "";
-  for (let i = 0; i <= 4; i += 1) {
-    const wVal = (maxW / 4) * i;
+  for (let wVal = 0; wVal <= maxW; wVal += stepW) {
     const y = sy(wVal);
     grid += `<line x1="${pL}" y1="${y.toFixed(1)}" x2="${W - pR}" y2="${y.toFixed(1)}" stroke="var(--border)" stroke-dasharray="3,3"/>`;
-    grid += `<text x="${pL - 6}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="10.5" fill="var(--muted)">${Math.round(wVal)}%</text>`;
+    grid += `<text x="${pL - 6}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="10.5" fill="var(--muted)">${wVal}%</text>`;
   }
-  for (let i = 0; i <= 4; i += 1) {
-    const tVal = (maxT / 4) * i;
+  for (let tVal = 0; tVal <= maxT; tVal += stepT) {
     const x = sx(tVal);
     grid += `<line x1="${x.toFixed(1)}" y1="${pT}" x2="${x.toFixed(1)}" y2="${H - pB}" stroke="var(--border)" stroke-dasharray="3,3"/>`;
-    grid += `<text x="${x.toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="10.5" fill="var(--muted)">${Math.round(tVal)} ч</text>`;
+    grid += `<text x="${x.toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="10.5" fill="var(--muted)">${tVal} ч</text>`;
   }
 
   const pts = plannedCurve.map((p) => `${sx(p.t_h).toFixed(1)},${sy(p.mc_pct).toFixed(1)}`).join(" ");
@@ -346,7 +352,7 @@ function calcCycle() {
       </div>`;
 
     $("cy_kpis").innerHTML = `
-      <div class="kpi"><div class="kpi-k">Полный цикл</div><div class="kpi-v">${fmt(res.total_duration_h, 1)} ч</div><div class="kpi-s">${fmt(res.total_duration_h / 24, 2)} сут (сушка ${fmt(res.drying_duration_h, 1)} ч)</div></div>
+      <div class="kpi"><div class="kpi-k">Полный цикл (прогноз)</div><div class="kpi-v">≈${fmt(res.total_duration_h, 1)} ч</div><div class="kpi-s">Коридор ±15%: ${Math.round(res.total_duration_h * 0.85)}–${Math.round(res.total_duration_h * 1.15)} ч · ${fmt(res.total_duration_h / 24, 1)} сут (сушка ${fmt(res.drying_duration_h, 1)} ч)</div></div>
       <div class="kpi"><div class="kpi-k">Тепло в камеру</div><div class="kpi-v">${fmt(res.total_heat_kwh, 0)} кВт·ч</div><div class="kpi-s">Воды: ${fmt(res.water_to_evaporate_kg, 0)} кг · η≈${fmt(res.effective_efficiency * 100, 0)}%</div></div>
       <div class="kpi"><div class="kpi-k">Пик. мощность</div><div class="kpi-v">${fmt(res.peak_power_kw, 1)} кВт</div><div class="kpi-s">Средняя: ${fmt(res.average_power_kw, 1)} кВт (${esc(res.peak_stage_name)})</div></div>
       <div class="kpi"><div class="kpi-k">Себестоимость</div><div class="kpi-v">${fmt(costPerM3, 1)} ${esc(curr)}/м³</div><div class="kpi-s">Партия: ${fmt(totalCost, 0)} ${esc(curr)}</div></div>`;
@@ -370,7 +376,7 @@ function calcCycle() {
           <td class="num"><b>${fmt(s.duration_h, 1)} ч</b></td>
           <td class="num">${fmt(s.heat_kwh, 0)} кВт·ч</td>
           <td class="num">${fmt(s.average_power_kw, 1)} кВт</td>
-          <td>${esc(s.adaptation_note || "—")}</td>
+          <td>${esc([s.adaptation_note, (/кондицион/i.test(s.name || "") || (!/прогрев/i.test(s.name || "") && Math.abs(s.mc_from_ratio - s.mc_to_ratio) < 1e-6 && s.emc_ratio > s.mc_to_ratio + 0.005)) ? "увлажнение корки (снятие напряжений)" : ""].filter(Boolean).join("; ") || "—")}</td>
         </tr>`).join("")}
       </tbody></table>`;
   } catch (e) {
@@ -1367,7 +1373,7 @@ async function init() {
   const updOnline = () => {
     const p = $("offline_pill");
     if (!p) return;
-    p.textContent = navigator.onLine ? "Офлайн-ядро · сеть" : "Автономный режим";
+    p.textContent = navigator.onLine ? "Работает локально · сеть: есть" : "Работает локально · сеть: нет";
     p.className = navigator.onLine ? "pill ok" : "pill warn";
   };
   window.addEventListener("online", updOnline);
