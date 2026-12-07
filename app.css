@@ -695,6 +695,10 @@ details.fold summary {
 
 /* Print (A4 Kiln Operator Card — always ink-saving light theme) */
 @media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
   :root,
   html[data-theme="dark"],
   [data-theme="dark"] {
@@ -735,10 +739,14 @@ details.fold summary {
   }
   .panel {
     border: 1px solid #bbbbbb !important;
+    padding: 10px 12px !important;
     break-inside: auto !important;
     page-break-inside: auto !important;
-    margin-bottom: 10px !important;
+    margin-bottom: 8px !important;
   }
+  .panel-head { margin-bottom: 6px !important; }
+  .kpi-grid { gap: 6px !important; margin-bottom: 8px !important; }
+  .kpi { padding: 6px 8px !important; }
   .kpi, .chart-box, .run-item, tr {
     break-inside: avoid !important;
     page-break-inside: avoid !important;
@@ -752,16 +760,37 @@ details.fold summary {
     padding: 4px 0 0 !important;
   }
   .table-wrap { overflow: visible !important; }
+  table { width: 100% !important; font-size: 9.5px !important; }
+  th, td {
+    padding: 4px 4px !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+    vertical-align: top !important;
+  }
+  th { background: #f2f2f2 !important; color: #111111 !important; font-size: 9px !important; }
+  td.num { white-space: nowrap !important; }
+  #view_shrinkage .form-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 6px 8px !important;
+  }
+  #view_shrinkage .field.full { grid-column: 1 / -1 !important; }
+  #view_shrinkage .field label { font-size: 10px !important; margin-bottom: 2px !important; }
+  #view_shrinkage input, #view_shrinkage select {
+    padding: 3px 6px !important;
+    font-size: 11px !important;
+    height: auto !important;
+  }
+  #sh_diagram svg { max-height: 155px !important; margin: 0 auto !important; }
   input, select, textarea {
     background: #ffffff !important;
     color: #111111 !important;
     border-color: #bbbbbb !important;
   }
   .segmented { border-color: #bbbbbb !important; background: #ffffff !important; }
-  .segmented button { background: #ffffff !important; color: #555555 !important; }
+  .segmented button { background: #ffffff !important; color: #555555 !important; padding: 3px 8px !important; font-size: 11px !important; }
   .segmented button.active { background: #ece6dc !important; color: #111111 !important; font-weight: 700 !important; }
-  th { background: #f2f2f2 !important; color: #111111 !important; }
-  .chart-box { overflow: visible !important; }
+  .chart-box { overflow: visible !important; margin-bottom: 8px !important; }
   .chart-box svg { min-width: 0 !important; width: 100% !important; }
   #sh_diagram svg rect:first-of-type { fill: #f7f1e8 !important; stroke: #8a4b14 !important; }
   #sh_diagram svg rect:nth-of-type(2) { fill: #ffffff !important; stroke: #111111 !important; }
