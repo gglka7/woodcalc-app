@@ -66,7 +66,7 @@
       <header class="topbar no-print">
         <div class="topbar-left">
           <div class="topbar-title" id="topbar_title">Цикл сушки</div>
-          <span class="pill ok" id="offline_pill">Работает локально</span>
+          <span class="pill ok" id="offline_pill"><span class="pill-full">Работает локально</span><span class="pill-short">Лок. · онлайн</span></span>
         </div>
         <div class="topbar-right">
           <button type="button" class="btn sm sec" id="btn_quick_theme" title="Светлая / тёмная тема">Тема</button>
@@ -96,7 +96,7 @@
                   <label for="cy_thick">Толщина (мм)</label>
                   <div class="stepper">
                     <button type="button" data-step="-5" data-target="cy_thick">−</button>
-                    <input id="cy_thick" type="number" min="10" max="150" step="1" value="50">
+                    <input id="cy_thick" type="number" inputmode="decimal" min="10" max="150" step="1" value="50">
                     <button type="button" data-step="5" data-target="cy_thick">+</button>
                   </div>
                 </div>
@@ -104,29 +104,29 @@
                   <label for="cy_vol">Объём сырой (м³)</label>
                   <div class="stepper">
                     <button type="button" data-step="-5" data-target="cy_vol">−</button>
-                    <input id="cy_vol" type="number" min="1" max="500" step="0.5" value="30">
+                    <input id="cy_vol" type="number" inputmode="decimal" min="1" max="500" step="0.5" value="30">
                     <button type="button" data-step="5" data-target="cy_vol">+</button>
                   </div>
                 </div>
                 <div class="field">
                   <label for="cy_tinit">T древесины (°C)</label>
-                  <input id="cy_tinit" type="number" min="-40" max="45" step="1" value="10">
+                  <input id="cy_tinit" type="number" inputmode="decimal" min="-40" max="45" step="1" value="10">
                 </div>
                 <div class="field">
                   <label for="cy_w0">W нач (%)</label>
-                  <input id="cy_w0" type="number" min="6" max="180" step="1" value="45">
+                  <input id="cy_w0" type="number" inputmode="decimal" min="6" max="180" step="1" value="45">
                 </div>
                 <div class="field">
                   <label for="cy_w1">W кон (%)</label>
-                  <input id="cy_w1" type="number" min="4" max="60" step="0.5" value="12">
+                  <input id="cy_w1" type="number" inputmode="decimal" min="4" max="60" step="0.5" value="12">
                 </div>
                 <div class="field">
                   <label for="cy_tamb">T улицы (°C)</label>
-                  <input id="cy_tamb" type="number" min="-45" max="45" step="1" value="5">
+                  <input id="cy_tamb" type="number" inputmode="decimal" min="-45" max="45" step="1" value="5">
                 </div>
                 <div class="field">
                   <label for="cy_rhamb">RH улицы (%)</label>
-                  <input id="cy_rhamb" type="number" min="10" max="100" step="5" value="75">
+                  <input id="cy_rhamb" type="number" inputmode="decimal" min="10" max="100" step="5" value="75">
                 </div>
                 <div class="field full">
                   <label for="cy_sched">Режим сушки</label>
@@ -151,15 +151,15 @@
                   </div>
                   <div class="field">
                     <label for="cy_fuel_price">Цена топлива</label>
-                    <input id="cy_fuel_price" type="number" min="0" step="0.1" value="45">
+                    <input id="cy_fuel_price" type="number" inputmode="decimal" min="0" step="0.1" value="45">
                   </div>
                   <div class="field">
                     <label for="cy_elec_price">Электроэнергия / кВт·ч</label>
-                    <input id="cy_elec_price" type="number" min="0" step="0.01" value="0.32">
+                    <input id="cy_elec_price" type="number" inputmode="decimal" min="0" step="0.01" value="0.32">
                   </div>
                   <div class="field">
                     <label for="cy_boiler_eff">КПД котла (%)</label>
-                    <input id="cy_boiler_eff" type="number" min="20" max="100" step="1" value="78">
+                    <input id="cy_boiler_eff" type="number" inputmode="decimal" min="20" max="100" step="1" value="78">
                   </div>
                   <div class="field">
                     <label for="cy_batch_code">Шифр партии (опц.)</label>
@@ -228,15 +228,15 @@
               <div class="form-grid">
                 <div class="field">
                   <label for="ps_td">T сух (°C)</label>
-                  <input id="ps_td" type="number" step="0.5" value="65">
+                  <input id="ps_td" type="number" inputmode="decimal" step="0.5" value="65">
                 </div>
                 <div class="field">
                   <label for="ps_tw">T мокр (°C)</label>
-                  <input id="ps_tw" type="number" step="0.5" value="55">
+                  <input id="ps_tw" type="number" inputmode="decimal" step="0.5" value="55">
                 </div>
                 <div class="field">
                   <label for="ps_mc">W древесины (%)</label>
-                  <input id="ps_mc" type="number" step="1" value="30">
+                  <input id="ps_mc" type="number" inputmode="decimal" step="1" value="30">
                 </div>
                 <div class="field">
                   <label for="ps_sp">Порода (для оценки G)</label>
@@ -259,11 +259,11 @@
                 </div>
                 <div class="field">
                   <label for="sc_th">Толщина (мм)</label>
-                  <input id="sc_th" type="number" min="10" max="150" step="1" value="50">
+                  <input id="sc_th" type="number" inputmode="decimal" min="10" max="150" step="1" value="50">
                 </div>
                 <div class="field">
                   <label for="sc_mc">Текущая W (%)</label>
-                  <input id="sc_mc" type="number" min="4" max="150" step="1" value="25">
+                  <input id="sc_mc" type="number" inputmode="decimal" min="4" max="150" step="1" value="25">
                 </div>
                 <div class="field full">
                   <label for="sc_code">Режим</label>
@@ -301,7 +301,7 @@
               </div>
               <div class="field">
                 <label for="cs_tmax">Толщина до (мм)</label>
-                <input id="cs_tmax" type="number" value="60" min="10" max="150">
+                <input id="cs_tmax" type="number" inputmode="decimal" value="60" min="10" max="150">
               </div>
             </div>
             <div class="table-wrap">
@@ -346,27 +346,27 @@
                 </div>
                 <div class="field">
                   <label for="sh_thick">Толщина (мм)</label>
-                  <input id="sh_thick" type="number" step="0.5" value="50">
+                  <input id="sh_thick" type="number" inputmode="decimal" step="0.5" value="50">
                 </div>
                 <div class="field">
                   <label for="sh_width">Ширина (мм)</label>
-                  <input id="sh_width" type="number" step="1" value="150">
+                  <input id="sh_width" type="number" inputmode="decimal" step="1" value="150">
                 </div>
                 <div class="field">
                   <label for="sh_len">Длина (м)</label>
-                  <input id="sh_len" type="number" step="0.1" value="6.0">
+                  <input id="sh_len" type="number" inputmode="decimal" step="0.1" value="6.0">
                 </div>
                 <div class="field">
                   <label for="sh_vol" id="sh_vol_lbl">Объём сухой (вход, м³)</label>
-                  <input id="sh_vol" type="number" step="0.5" value="30">
+                  <input id="sh_vol" type="number" inputmode="decimal" step="0.5" value="30">
                 </div>
                 <div class="field">
                   <label for="sh_w0">W сыр (%)</label>
-                  <input id="sh_w0" type="number" step="1" value="60">
+                  <input id="sh_w0" type="number" inputmode="decimal" step="1" value="60">
                 </div>
                 <div class="field">
                   <label for="sh_w1">W цел (%)</label>
-                  <input id="sh_w1" type="number" step="1" value="12">
+                  <input id="sh_w1" type="number" inputmode="decimal" step="1" value="12">
                 </div>
               </div>
               <div id="sh_err" class="err-box"></div>
@@ -452,7 +452,7 @@
 
       <footer class="statusbar no-print">
         <div class="statusbar-group">
-          <span class="ver-trigger" id="sb_ver_trigger">WoodCalc v1.0.0-beta.6</span>
+          <span class="ver-trigger" id="sb_ver_trigger">WoodCalc v1.0.0-beta.7</span>
           <span id="sb_pack_hash">Пакет: —</span>
         </div>
         <div class="statusbar-group">

@@ -1373,7 +1373,10 @@ async function init() {
   const updOnline = () => {
     const p = $("offline_pill");
     if (!p) return;
-    p.textContent = navigator.onLine ? "Работает локально · сеть: есть" : "Работает локально · сеть: нет";
+    const fullTxt = navigator.onLine ? "Работает локально · сеть: есть" : "Работает локально · сеть: нет";
+    const shortTxt = navigator.onLine ? "Лок. · онлайн" : "Лок. · офлайн";
+    p.innerHTML = `<span class="pill-full">${fullTxt}</span><span class="pill-short">${shortTxt}</span>`;
+    p.title = fullTxt;
     p.className = navigator.onLine ? "pill ok" : "pill warn";
   };
   window.addEventListener("online", updOnline);
