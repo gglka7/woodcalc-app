@@ -146,9 +146,28 @@ export async function saveSetting(key, value) {
   await putItem("settings", { key, value });
 }
 
+const LEGACY_PROFILE_NAMES = {
+  "builtin-kiln-30-std": "Стандартная камера 30 м³ (пар)",
+  "builtin-kiln-50-vfd": "Камера 50 м³ с ПЧ (форсунки)",
+};
+
 export async function ensureSeedProfiles() {
   const existing = await getAllStore("profiles");
-  if (existing.length > 0) return existing;
+  if (existing.length > 0) {
+    for (let i = 0; i < existing.length; i += 1) {
+      const cur = existing[i];
+      const legacyName = LEGACY_PROFILE_NAMES[cur.profile_uuid];
+      if (legacyName && cur.name === legacyName) {
+        const def = DEFAULT_PROFILES.find((d) => d.profile_uuid === cur.profile_uuid);
+        if (def) {
+          cur.name = def.name;
+          if (!cur.notes || cur.notes.indexOf("Пример") === -1) cur.notes = def.notes;
+          await putItem("profiles", cur);
+        }
+      }
+    }
+    return existing;
+  }
   for (let i = 0; i < DEFAULT_PROFILES.length; i += 1) {
     await putItem("profiles", DEFAULT_PROFILES[i]);
   }

@@ -717,7 +717,8 @@ details.fold summary {
     --bad-bg: #fbeeed !important;
     --shadow: none !important;
   }
-  .sidebar, .topbar, .statusbar, .tabbar, .no-print, .modal-backdrop, .toast, .update-banner { display: none !important; }
+  .sidebar, .topbar, .statusbar, .tabbar, .no-print, .modal-backdrop, .toast, .update-banner,
+  .btn, .btn-row { display: none !important; }
   html, body, .app-shell, .shell-body, .main-col, .workspace {
     height: auto !important;
     overflow: visible !important;
@@ -732,13 +733,39 @@ details.fold summary {
     box-shadow: none !important;
     border-color: #bbbbbb !important;
   }
-  .panel { border: 1px solid #bbbbbb !important; break-inside: avoid; }
+  .panel {
+    border: 1px solid #bbbbbb !important;
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+    margin-bottom: 10px !important;
+  }
+  .kpi, .chart-box, .run-item, tr {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+  .eula-scroll {
+    max-height: none !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    border: none !important;
+    padding: 4px 0 0 !important;
+  }
+  .table-wrap { overflow: visible !important; }
+  input, select, textarea {
+    background: #ffffff !important;
+    color: #111111 !important;
+    border-color: #bbbbbb !important;
+  }
+  .segmented { border-color: #bbbbbb !important; background: #ffffff !important; }
+  .segmented button { background: #ffffff !important; color: #555555 !important; }
+  .segmented button.active { background: #ece6dc !important; color: #111111 !important; font-weight: 700 !important; }
   th { background: #f2f2f2 !important; color: #111111 !important; }
   .chart-box { overflow: visible !important; }
   .chart-box svg { min-width: 0 !important; width: 100% !important; }
   #sh_diagram svg rect:first-of-type { fill: #f7f1e8 !important; stroke: #8a4b14 !important; }
   #sh_diagram svg rect:nth-of-type(2) { fill: #ffffff !important; stroke: #111111 !important; }
   #sh_diagram svg text { fill: #111111 !important; }
-  .split-grid { display: block !important; }
+  .split-grid, .two-col { display: block !important; }
   .print-hide-inputs { display: none !important; }
 }
