@@ -1,0 +1,18 @@
+{
+  "name": "WoodCalc — Расчёт камерной сушки древесины",
+  "short_name": "WoodCalc",
+  "description": "Инженерный офлайн-инструмент расчёта камерной сушки, психрометрии, усушки и журнала партий",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F3EFE8",
+  "theme_color": "#B86B2B",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
