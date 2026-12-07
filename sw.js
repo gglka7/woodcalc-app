@@ -1,4 +1,4 @@
-const CACHE_NAME = "woodcalc-app-v1.0.0-beta.7";
+const CACHE_NAME = "woodcalc-app-v1.0.0-beta.8";
 const ASSETS = [
   "./",
   "./index.html",

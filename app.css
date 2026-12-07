@@ -521,7 +521,7 @@ th, td {
   white-space: nowrap;
 }
 th { font-size: 11.5px; color: var(--muted); font-weight: 600; background: var(--surface-2); }
-td:last-child { white-space: normal; min-width: 110px; }
+#cy_stages_tbl td:last-child { white-space: normal; min-width: 110px; }
 tr.active-row td { background: var(--accent-soft); font-weight: 600; }
 
 /* Charts */
@@ -689,10 +689,13 @@ details.fold summary {
 }
 
 /* Responsive Breakpoints (Tablet, Samsung A36 ~412px, S3 Duos 360px, iPhone 17) */
+@media (max-width: 1180px) {
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 @media (max-width: 980px) {
   .split-grid { grid-template-columns: minmax(0, 1fr); }
   .two-col { grid-template-columns: minmax(0, 1fr); }
-  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 768px) {
@@ -703,6 +706,7 @@ details.fold summary {
   .workspace { padding: 10px; }
   .panel { padding: 12px; }
   .probes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .form-grid.cols-3, .form-grid.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   input[type="text"], input[type="number"], select, textarea { font-size: 16px; }
   .toast { bottom: 76px; left: 12px; right: 12px; text-align: center; }
 }
